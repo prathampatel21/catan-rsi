@@ -13,8 +13,9 @@ proposes changes; the harness is the incorruptible referee.
   through all 4 seats to cancel first-player advantage. Wilson 95% CIs reported.
 - Dev gate: 400 seeded games vs a fixed opponent mix, seeds 100000+.
   KEEP a change only if win rate improves by >= 4 points (noise threshold).
-- Sealed final: 400 fresh seeds (900000+) plus a different opponent mix,
-  played EXACTLY ONCE at the end: final champion vs its generation-0 ancestor.
+- Sealed final: 400 fresh seeds generated at final-freeze time (kept out of
+  this repo), plus a different opponent mix, played EXACTLY ONCE at the end:
+  final champion vs its generation-0 ancestor.
 
 ## The organism (mutable)
 - `players/evolving_player.py` - strategy weights + scoring code.
@@ -28,7 +29,8 @@ proposes changes; the harness is the incorruptible referee.
   No gradient training happens; the curve is "win rate across self-modified
   generations", not a learning curve.
 - Catan has dice variance: that is why batches are 400 games and the final
-  evaluation uses sealed seeds.
+  evaluation uses seeds that are generated only at final-freeze time and are
+  never published here.
 
 ## Baseline (generation v0, 2026-12-01)
 - vs weighted x3, 400 games: 33.25% win rate (avg 6.8 VP)
