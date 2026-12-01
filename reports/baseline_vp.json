@@ -1,0 +1,15 @@
+{
+  "player_version": "v0",
+  "opponent": "vp",
+  "games": 200,
+  "seed_start": 200000,
+  "seed_end": 200199,
+  "wins": 65,
+  "win_rate": 0.325,
+  "wilson_95": [
+    0.2639,
+    0.3927
+  ],
+  "avg_victory_points": 6.68,
+  "wall_seconds": 30.8
+}
