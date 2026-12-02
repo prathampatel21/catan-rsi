@@ -1,0 +1,19 @@
+{
+  "run_id": "v1-value-400",
+  "seed_batch_id": "d01534bc31b443b08e9bb24bcfba2bbc",
+  "arms": [
+    {
+      "matchup": "candidate",
+      "players": 2,
+      "games": 400,
+      "wins": 142,
+      "draws": 0,
+      "elapsed_seconds": 130.78243272299756,
+      "wilson_95": [
+        0.30968902656541786,
+        0.40306953879152807
+      ]
+    }
+  ],
+  "comparison": null
+}

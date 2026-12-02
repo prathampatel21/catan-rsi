@@ -1,0 +1,19 @@
+{
+  "run_id": "v1-alphabeta-400",
+  "seed_batch_id": "0c765601fc54489c857e5e0230827e52",
+  "arms": [
+    {
+      "matchup": "candidate",
+      "players": 2,
+      "games": 400,
+      "wins": 146,
+      "draws": 0,
+      "elapsed_seconds": 1648.765604369,
+      "wilson_95": [
+        0.3193122416823519,
+        0.4132560777879081
+      ]
+    }
+  ],
+  "comparison": null
+}
