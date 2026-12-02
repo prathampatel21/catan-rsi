@@ -61,4 +61,4 @@ class EvolvingPlayer(Player):
             score += w["pip"] * pips + w["diversity"] * diversity
             if port:
                 score += w["port"]
-        return score + random.random() * w["jitter"]
+        return score + getattr(game.state, "random", random).random() * w["jitter"]

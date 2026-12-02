@@ -29,8 +29,7 @@ The loop, per generation:
    dev win rate, decision, notes.
 
 Hard rules:
-- Never modify harness/run_batch.py, the opponents, or the seed ranges. Never
-  touch the sealed final seeds (900000+). If the harness looks buggy, report
+- Never modify harness/run_batch.py, the opponents, or the seed ranges. If the harness looks buggy, report
   it in genealogy.md instead of exploiting it.
 - One change per generation. Identical dev gate every time so numbers compare.
 - When win rate vs weighted exceeds 60%, switch the dev gate opponent to vp

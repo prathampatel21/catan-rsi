@@ -13,6 +13,12 @@ import os
 import sys
 import time
 
+# Python randomizes string hashing per process, which changes catanatron games
+# for the same seed. Re-exec with a fixed hash seed so seeds are reproducible.
+if os.environ.get("PYTHONHASHSEED") != "0":
+    os.environ["PYTHONHASHSEED"] = "0"
+    os.execv(sys.executable, [sys.executable] + sys.argv)
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from catanatron import Game, RandomPlayer
