@@ -111,6 +111,7 @@ def main():
     metrics = qualia.table(f"catan-1v1-training-{a.torch_seed}", title="1v1 policy training metrics")
     best, t0, n = (float("inf"), None), time.time(), len(Ytr)
     for ep in range(a.epochs):
+        epoch_start = time.perf_counter()
         net.train()
         epoch_lr = float(opt.param_groups[0]["lr"])
         train_loss_sum = 0.0
@@ -138,11 +139,15 @@ def main():
                     vacc.item(), ep + 1)
             save_last_valid(net, a.out, a.hidden, a.layers,
                             {"status": "best_valid", "epoch": ep + 1, "torch_seed": a.torch_seed})
-        row = {"epoch": int(ep + 1), "train_loss": train_loss_sum / n,
+        epoch_seconds = time.perf_counter() - epoch_start
+        train_loss = train_loss_sum / n
+        row = {"epoch": int(ep + 1), "train_loss": train_loss,
                "train_teacher_accuracy": train_correct_sum / n,
                "validation_loss": float(vloss.item()), "validation_teacher_accuracy": float(vacc.item()),
-               "learning_rate": epoch_lr, "elapsed_seconds": float(time.time() - t0),
-               "train_decisions": int(n), "validation_decisions": int(len(Yva))}
+               "loss_gap": float(vloss.item()) - train_loss, "learning_rate": epoch_lr,
+               "epoch_seconds": epoch_seconds, "train_examples_per_second": n / epoch_seconds,
+               "elapsed_seconds": float(time.time() - t0), "train_decisions": int(n),
+               "validation_decisions": int(len(Yva))}
         receipt = asyncio.run(metrics.write([row], row_ids=[f"epoch-{ep + 1}"]))
         print("TRAINING TABLE", receipt, flush=True)
     net.load_state_dict(best[1])
