@@ -28,6 +28,10 @@ A ValueFunction teacher query advanced the live game's RNG in a sampled robber s
 
 The original sealed manifest required four opponent specifications and rejected the requested two-opponent plan. It now accepts two or four opponent specifications while retaining disjoint seeds, balanced seats and the earlier one-on-one value-versus-alpha-beta reference arm; a mocked-seed regression passed, and no real final seeds or sealed games were generated. [[claim:C-4fa94bca66f5]]
 
+## Development evaluation runner
+
+The evaluation journal provided seed reservation and statistical comparisons but exposed only a smoke-test command. A 1v1 development runner now uses the same journal to reserve disjoint arm seeds, claim games before execution, save results, and apply the one-sided independent-proportions test. Mocked integration tests cover successful completion and refusal to replay an interrupted game; a real-checkpoint smoke test is still required. [[claim:C-2d41b2ab085c]]
+
 ## Scope
 
 This is a small neural policy trained from simulator decisions, not LLM post-training. The requested evaluation scope is 1v1 only. No four-player evaluation is planned for this run, and no training or sealed-evaluation result is claimed in this note.
