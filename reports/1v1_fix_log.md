@@ -26,7 +26,7 @@ A ValueFunction teacher query advanced the live game's RNG in a sampled robber s
 
 ## One-on-one sealed plan
 
-The original sealed manifest required four opponent specifications and rejected the requested two-opponent plan. It now accepts two or four opponent specifications while retaining disjoint seeds, balanced seats and the earlier one-on-one value-versus-alpha-beta reference arm; a mocked-seed regression passed, and no real final seeds or sealed games were generated. [[claim:C-4fa94bca66f5]]
+The original sealed manifest required four opponent specifications and rejected the requested two-opponent plan. It now accepts two or four opponent specifications while retaining disjoint seeds, balanced seats and the earlier one-on-one value-versus-alpha-beta reference arm; a mocked-seed regression passed, and no real final seeds or sealed games were generated. [[claim:C-4fa94bca66f5]] A separate launch command enforces the 10 AM Eastern opening, checks frozen artifact hashes, records individual game starts, and runs the four requested policy arms before the reference arm. Its mock integration test completed and finalized all five arms without allocating real final seeds. [[claim:C-cf242a0ad896]]
 
 ## Development evaluation runner
 
