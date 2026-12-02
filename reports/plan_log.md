@@ -33,6 +33,12 @@ The current request supersedes the LLM-specific action encoding, paired gate and
 - Before any job estimated over three GPU-hours, add its estimate here before launching it. The total available credits and any prior charge are not directly measurable from these scripts.
 - The initial policy unit tests explicitly used PyTorch seeds 8, 12 and 42 before these were registered; those seeds are now reserved in the shared ledger. Whether any initial test rerun reused one is not established. Subsequent tests and training must reserve new seeds before setting any RNG seed; `PYTHONHASHSEED=0` remains the required fixed process setting.
 
+### Sequential 1v1 request, December 1, 2026
+
+The latest request supersedes the earlier fallback timetable: collect up to 8,000 teacher games by midnight, train v1 by 12:30 AM, run 3,000-game DAgger rounds until 4:30 AM, stop rollout rounds by 9:30 AM, and launch the frozen final at 10 AM Eastern. The final compares v1 and the champion with AlphaBeta and ValueFunction on fresh 1v1 seeds; the earlier requested ValueFunction-versus-AlphaBeta reference is scheduled after those four arms. Development gates use disjoint seeds, not the paired test described for the older LLM plan.
+
+The existing L4 is listed at $0.94 per hour reserved. A conservative 12.5-hour continuous reservation would be at most $11.75 at that listed rate, excluding any previous usage; actual spend depends on runtime and billing. The checkpoint training smoke and v1 training are expected to take less than three GPU-hours each. Once this single session is attached to the L4, its CPU-side DAgger and evaluation work may also run on the L4 host and incur that rate; stop at the absolute cutoff and do not purchase credits. These are planning estimates, not measured charges. Do not start a job whose expected finish conflicts with its phase deadline or the reserved final window.
+
 ### Interrupted status, December 1, 19:54 EST
 
 The sampled generated-action codec and privacy checks completed, but the teacher-coverage, player-integration and data-collection agents were paused before their tasks finished. Downstream throughput and training tasks remain blocked. At interruption, the fallback code, reports and updated seed ledger were uncommitted and `llm-run` was last pushed at `cb4d1d7`. The ten seeds reserved for the planned GPU throughput check remain assigned to that check and must not be allocated to another purpose. No trained policy or sealed evaluation is available.

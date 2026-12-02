@@ -27,6 +27,8 @@ def main():
     parser.add_argument("--summary", required=True)
     parser.add_argument("--collector-log", required=True)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--phase", default="bc_redacted", help="collection phase identifier")
+    parser.add_argument("--actor-checkpoint", default=None, help="policy checkpoint used to collect DAgger")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("files", nargs="+")
     args = parser.parse_args()
@@ -63,7 +65,7 @@ def main():
     summary = json.loads(summary_path.read_text()) if summary_path.exists() else None
     if summary is not None:
         if (summary["games"] != args.requested_games or summary["decisions"] != total_decisions
-                or len(seeds) != args.requested_games):
+                or len(seeds) != args.requested_games or summary["policy"] != args.actor_checkpoint):
             raise ValueError("collector summary and shard totals disagree")
         elapsed = float(summary["seconds"])
     else:
@@ -71,7 +73,8 @@ def main():
         if not progress:
             raise ValueError("partial collection has no recorded progress time")
         elapsed = float(progress[-1][3])
-    manifest = {"phase": "bc_redacted", "requested_games": args.requested_games,
+    manifest = {"phase": args.phase, "actor_checkpoint": args.actor_checkpoint,
+                "requested_games": args.requested_games,
                 "completed_shards": len(seeds), "complete": summary is not None,
                 "seed_start": args.seed_start, "reserved_seed_end": args.seed_start + args.requested_games - 1,
                 "seed_batch_id": args.batch_id, "train_decisions": stats["train_decisions"],
@@ -84,12 +87,13 @@ def main():
     print("VALIDATED BC MANIFEST", json.dumps(manifest, sort_keys=True), flush=True)
     if args.dry_run:
         return
-    row = {"phase": "bc_redacted_full" if summary is not None else "bc_redacted_partial",
+    row = {"phase": f"{args.phase}_{'full' if summary is not None else 'partial'}",
            "games": len(seeds), "decisions": total_decisions, "seconds": elapsed,
            "feature_dim": P.FEATURE_DIM, "action_dim": P.ACTION_DIM,
            "validation_decisions": stats["validation_decisions"], "train_decisions": stats["train_decisions"]}
-    receipt = asyncio.run(qualia.table("catan-sequential-bc-collection").write(
-        [row], row_ids=[f"bc-redacted-{args.seed_start}-{len(seeds)}"]))
+    table_name = "catan-sequential-bc-collection" if args.phase == "bc_redacted" else "catan-sequential-dagger-collection"
+    receipt = asyncio.run(qualia.table(table_name).write(
+        [row], row_ids=[f"{args.phase}-{args.seed_start}-{len(seeds)}"]))
     print("TABLE RECEIPT", receipt, flush=True)
     out = Path(args.out)
     tmp = Path(str(out) + ".tmp")

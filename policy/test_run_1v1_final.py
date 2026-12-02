@@ -30,6 +30,21 @@ class FakeTable:
 
 
 class TestFinalOrchestration(unittest.TestCase):
+    def test_cannot_launch_before_ten_eastern(self):
+        class EarlyDateTime:
+            @staticmethod
+            def now(zone):
+                return datetime(2026, 12, 2, 9, 59, tzinfo=zone)
+        with tempfile.TemporaryDirectory() as directory:
+            args = ["runner", "--run-id", "test", "--v1", "missing", "--champion", "missing",
+                    "--reference", "missing", "--ledger", f"{directory}/ledger", "--manifest", f"{directory}/manifest",
+                    "--journal-dir", f"{directory}/journals", "--output", f"{directory}/result"]
+            with patch("sys.argv", args), patch.object(final, "datetime", EarlyDateTime):
+                with self.assertRaisesRegex(RuntimeError, "before 10 AM"):
+                    final.main()
+            self.assertFalse(Path(directory, "ledger").exists())
+            self.assertFalse(Path(directory, "manifest").exists())
+
     def test_launch_and_finalize_all_mock_arms(self):
         with tempfile.TemporaryDirectory() as directory:
             directory = Path(directory)
