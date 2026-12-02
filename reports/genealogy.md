@@ -24,5 +24,6 @@ No teacher-data generation, SFT, DAgger, rollout retraining, dev gate, final cha
 | BC collection | none | 8,000 corrected 1v1 teacher games; 432,305 training and 22,283 validation decisions | Validated | [[claim:C-089676d3d422]] |
 | v1 | BC collection | `checkpoints/v1.pt`, epoch 4 selected by validation loss | Random sanity passed; 35.5% vs ValueFunction and 36.5% vs AlphaBeta in 400 fresh-seed games per opponent | [[claim:C-7d8cc6be9e23]] [[claim:C-cd08c10ea399]] |
 | DAgger 1 | v1 | 3,000 v1-policy games labeled by teachers; candidate `checkpoints/dagger1.pt` | Rejected: 33.8% vs v1 35.5% against AlphaBeta, 2,000 fresh seeds per arm, one-sided p = 0.871 | [[claim:C-3a984ab5be07]] |
+| DAgger 2 | v1 | 3,000 additional v1-policy games labeled by teachers | Collection validated; candidate training pending | [[claim:C-a1adbef7adb5]] |
 
 The validation split is by game seed. The earlier unredacted collection is quarantined and excluded from training. The existing hand-written and LLM rows above are separate experiments.
