@@ -1,0 +1,19 @@
+{
+  "run_id": "v1-random-200",
+  "seed_batch_id": "9010c0fede2547618a453607c220c4f1",
+  "arms": [
+    {
+      "matchup": "candidate",
+      "players": 2,
+      "games": 200,
+      "wins": 200,
+      "draws": 0,
+      "elapsed_seconds": 14.704612766000992,
+      "wilson_95": [
+        0.9811546736227335,
+        1.0
+      ]
+    }
+  ],
+  "comparison": null
+}

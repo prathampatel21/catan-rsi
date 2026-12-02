@@ -21,6 +21,7 @@ No teacher-data generation, SFT, DAgger, rollout retraining, dev gate, final cha
 
 | Generation | Parent | Data or checkpoint | Status | Evidence |
 | --- | --- | --- | --- | --- |
-| BC collection | none | 8,000 corrected 1v1 teacher games; 432,305 training and 22,283 validation decisions | Validated; no model checkpoint yet | [[claim:C-089676d3d422]] |
+| BC collection | none | 8,000 corrected 1v1 teacher games; 432,305 training and 22,283 validation decisions | Validated | [[claim:C-089676d3d422]] |
+| v1 | BC collection | `checkpoints/v1.pt`, epoch 4 selected by validation loss | Trained; Random sanity passed; stronger-opponent evaluations running | [[claim:C-7d8cc6be9e23]] [[claim:C-cd08c10ea399]] |
 
 The validation split is by game seed. The earlier unredacted collection is quarantined and excluded from training. The existing hand-written and LLM rows above are separate experiments.
