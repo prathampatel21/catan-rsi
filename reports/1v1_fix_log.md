@@ -20,6 +20,10 @@ The original policy called Catanatron's feature-order helper on import, which cr
 
 The original masked-loss function returned a nonfinite loss for a nonfinite legal logit. [[claim:C-64c7e97ca3d4]] It now rejects invalid masks, illegal targets and nonfinite legal logits or loss; the training loop also checks gradients, parameters and optimizer state, and preserves an atomic last-valid checkpoint. Deterministic unit checks passed for the loss and optimizer-state guards. [[claim:C-9ca26f2682a3]] Per-epoch training and held-out teacher-agreement metrics are streamed to a runtime table, and checkpoints are size-checked against the 50 MB limit. A full GPU training smoke test is still required.
 
+## One-on-one sealed plan
+
+The original sealed manifest required four opponent specifications and rejected the requested two-opponent plan. It now accepts two or four opponent specifications while retaining disjoint seeds, balanced seats and the earlier one-on-one value-versus-alpha-beta reference arm; a mocked-seed regression passed, and no real final seeds or sealed games were generated. [[claim:C-4fa94bca66f5]]
+
 ## Scope
 
 This is a small neural policy trained from simulator decisions, not LLM post-training. The requested evaluation scope is 1v1 only. No four-player evaluation is planned for this run, and no training or sealed-evaluation result is claimed in this note.

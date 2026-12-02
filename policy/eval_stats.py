@@ -101,10 +101,10 @@ def _digest(value, name):
 
 
 def _validate_seat_plan(opponents, arms, participant_counts, size):
-    if (not isinstance(opponents, list) or len(opponents) != 4
+    if (not isinstance(opponents, list) or len(opponents) not in (2, 4)
             or any(not isinstance(x, str) or not x.strip() or x != x.strip() or "|" in x for x in opponents)
-            or len(set(opponents)) != 4):
-        raise ValueError("provide four distinct opponent names without '|'")
+            or len(set(opponents)) != len(opponents)):
+        raise ValueError("provide two or four distinct opponent names without '|'")
     expected_arms = [f"{player}|{opponent}" for opponent in opponents for player in ("v1", "champion")]
     expected_arms.append("reference")
     if arms != expected_arms or not isinstance(participant_counts, dict) or set(participant_counts) != set(arms):
@@ -151,14 +151,14 @@ class SealedManifest:
     def initialize(self, opponents, games_per_arm, *, opponent_player_counts,
                    reference_player_count, v1_sha256, champion_sha256,
                    reference_sha256, champion_frozen=False):
-        """Create an immutable nine-arm plan; does not generate any seeds."""
+        """Create an immutable two- or four-opponent plan without generating seeds."""
         if champion_frozen is not True:
             raise ValueError("champion must be explicitly frozen")
         if not isinstance(opponents, (tuple, list)):
-            raise ValueError("opponents must be a sequence of four names")
+            raise ValueError("opponents must be a sequence of two or four names")
         opponents = [_label(opponent, "opponent") for opponent in opponents]
         if not isinstance(opponent_player_counts, dict) or set(opponent_player_counts) != set(opponents):
-            raise ValueError("opponent_player_counts must specify exactly the four opponents")
+            raise ValueError("opponent_player_counts must specify exactly the selected opponents")
         hashes = {"v1": _digest(v1_sha256, "v1_sha256"),
                   "champion": _digest(champion_sha256, "champion_sha256"),
                   "reference": _digest(reference_sha256, "reference_sha256")}

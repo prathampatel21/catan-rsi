@@ -128,6 +128,19 @@ class TestManifest(unittest.TestCase):
         for arm in self.manifest.snapshot()[0]["arms"]:
             self.assertEqual([self.manifest.claim_game(arm, i)[1] for i in range(2)], [0, 1])
 
+    def test_two_opponent_1v1_plan_and_reference(self):
+        opponents = ["alphabeta", "value"]
+        self.manifest.initialize(opponents, 2, opponent_player_counts={x: 2 for x in opponents},
+                                 reference_player_count=2, champion_frozen=True, **self.hashes)
+        self.random_mock.assert_not_called()
+        self.allocate()
+        plan, allocation, _, _ = self.manifest.snapshot()
+        self.assertEqual(plan["arms"], ["v1|alphabeta", "champion|alphabeta",
+                                       "v1|value", "champion|value", "reference"])
+        self.assertEqual(len(set(allocation["seeds"])), 10)
+        for arm in plan["arms"]:
+            self.assertEqual([self.manifest.claim_game(arm, i)[1] for i in range(2)], [0, 1])
+
     def test_nine_disjoint_arms_and_no_replay(self):
         self.initialize()
         batch_id = self.allocate()
