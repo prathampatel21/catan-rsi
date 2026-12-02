@@ -16,6 +16,10 @@ The first BC collection was stopped after it reported at least 1,200 completed g
 
 The original policy called Catanatron's feature-order helper on import, which created a setup game without an explicitly reserved seed. Earlier setup seeds cannot be recovered. [[claim:C-2948aa73d9a3]] The revised policy loads frozen schema metadata instead of constructing a setup game or random map at import. The schema was generated using separately reserved setup seeds and checked against the original feature and action hashes; the action ordering is unchanged. [[claim:C-d750a562501a]]
 
+## Trainer safeguards
+
+The original masked-loss function returned a nonfinite loss for a nonfinite legal logit. [[claim:C-64c7e97ca3d4]] It now rejects invalid masks, illegal targets and nonfinite legal logits or loss; the training loop also checks gradients, parameters and optimizer state, and preserves an atomic last-valid checkpoint. Deterministic unit checks passed for the loss and optimizer-state guards. [[claim:C-9ca26f2682a3]] Per-epoch training and held-out teacher-agreement metrics are streamed to a runtime table, and checkpoints are size-checked against the 50 MB limit. A full GPU training smoke test is still required.
+
 ## Scope
 
 This is a small neural policy trained from simulator decisions, not LLM post-training. The requested evaluation scope is 1v1 only. No four-player evaluation is planned for this run, and no training or sealed-evaluation result is claimed in this note.
