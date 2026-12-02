@@ -8,11 +8,11 @@ qualia: writeup
 
 The initial neural policy passed its Random sanity check and won roughly one-third of fresh-seed games against each stronger built-in opponent. These are development evaluations; the final evaluation is reserved for the frozen policy and fresh sealed seeds. [[claim:C-cd08c10ea399]]
 
-| Opponent | Games | Wins | Win rate | 95% Wilson interval |
-| --- | ---: | ---: | ---: | ---: |
-| Random | 200 | 200 | 100.0% | 98.1%–100.0% |
-| ValueFunction | 400 | 142 | 35.5% | 31.0%–40.3% |
-| AlphaBeta | 400 | 146 | 36.5% | 31.9%–41.3% |
+| Opponent      | Games | Wins | Win rate | 95% Wilson interval |
+| ------------- | ----: | ---: | -------: | ------------------: |
+| Random        | 200   | 200  | 100.0%   | 98.1%–100.0%        |
+| ValueFunction | 400   | 142  | 35.5%    | 31.0%–40.3%         |
+| AlphaBeta     | 400   | 146  | 36.5%    | 31.9%–41.3%         |
 
 Table: Initial policy development games, using distinct seeds and balanced seats for each opponent. [[claim:C-cd08c10ea399]]
 
@@ -26,7 +26,7 @@ The original feature-order import constructed an unledgered setup game; the earl
 
 ## DAgger
 
-The first DAgger collection used v1 to generate 3,000 games and recorded 187,560 teacher-labeled decisions. [[claim:C-a1adbef7adb5]] Its candidate is being compared with v1 against AlphaBeta on 2,000 independent fresh seeds per arm. The candidate replaces the champion only when its win-rate difference is positive and the one-sided pooled two-proportion test has p < 0.10.
+The first DAgger collection used v1 to generate 3,000 games and recorded 187,560 teacher-labeled decisions. [[claim:C-a1adbef7adb5]] Against AlphaBeta, its candidate won 676 of 2,000 games (33.8%), while v1 won 710 of 2,000 games on disjoint seeds (35.5%). The one-sided pooled two-proportion test gave p = 0.871, so the candidate was rejected and v1 remained champion. [[claim:C-3a984ab5be07]] A candidate replaces the champion only when its win-rate difference is positive and this test has p < 0.10.
 
 ## Scope and limitations
 

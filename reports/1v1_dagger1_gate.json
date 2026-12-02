@@ -1,0 +1,49 @@
+{
+  "run_id": "dagger1-v1-gate",
+  "seed_batch_id": "d3b5397847f949d0966c174a96907e22",
+  "arms": [
+    {
+      "matchup": "candidate",
+      "players": 2,
+      "games": 2000,
+      "wins": 676,
+      "draws": 0,
+      "elapsed_seconds": 7522.525601507993,
+      "wilson_95": [
+        0.3175971051636417,
+        0.35902401815548424
+      ]
+    },
+    {
+      "matchup": "champion",
+      "players": 2,
+      "games": 2000,
+      "wins": 710,
+      "draws": 0,
+      "elapsed_seconds": 7440.219145106987,
+      "wilson_95": [
+        0.33432485348219587,
+        0.3762310902293674
+      ]
+    }
+  ],
+  "comparison": {
+    "candidate_games": 2000,
+    "candidate_wins": 676,
+    "champion_games": 2000,
+    "champion_wins": 710,
+    "candidate_interval": [
+      0.3175971051636417,
+      0.35902401815548424
+    ],
+    "champion_interval": [
+      0.33432485348219587,
+      0.3762310902293674
+    ],
+    "difference": -0.01699999999999996,
+    "z": -1.1297295950814072,
+    "p_value": 0.8707049086464546,
+    "reject": false,
+    "normal_approx_ok": true
+  }
+}
