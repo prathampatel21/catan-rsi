@@ -1,0 +1,34 @@
+{
+  "seed": 5,
+  "match": true,
+  "compared_fields": [
+    "winner",
+    "turns",
+    "actions",
+    "trace_sha256"
+  ],
+  "runs": [
+    {
+      "bot_a": "random",
+      "bot_b": "weighted",
+      "seed": 5,
+      "index": 0,
+      "winner": "a",
+      "turns": 181,
+      "actions": 474,
+      "trace_sha256": "7204c161ea179171377a7778b6c49f3de4ecbbaaec99907cbc5578b7f19d027b",
+      "seconds": 0.01049531799981196
+    },
+    {
+      "bot_a": "random",
+      "bot_b": "weighted",
+      "seed": 5,
+      "index": 0,
+      "winner": "a",
+      "turns": 181,
+      "actions": 474,
+      "trace_sha256": "7204c161ea179171377a7778b6c49f3de4ecbbaaec99907cbc5578b7f19d027b",
+      "seconds": 0.010563861999798974
+    }
+  ]
+}

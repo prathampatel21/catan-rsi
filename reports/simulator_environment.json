@@ -1,0 +1,11 @@
+{
+  "git_revision": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+  "python": "3.12.15",
+  "packages": {
+    "catanatron": "3.3.0",
+    "networkx": "3.7",
+    "click": "8.5.1",
+    "rich": "15.0.0"
+  },
+  "pythonhashseed": "0"
+}

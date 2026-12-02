@@ -1,0 +1,126 @@
+{
+  "environment": {
+    "git_revision": "ecf931181b9a65bb4116a2153fb78c16f1438e00",
+    "python": "3.12.15",
+    "packages": {
+      "catanatron": "3.3.0",
+      "networkx": "3.7",
+      "click": "8.5.1",
+      "rich": "15.0.0"
+    },
+    "pythonhashseed": "0"
+  },
+  "results": [
+    {
+      "bot_a": "random",
+      "bot_b": "alphabeta",
+      "games": 100,
+      "wins_a": 0,
+      "wins_b": 100,
+      "draws": 0,
+      "mean_seconds_per_game": 1.1335847240799921,
+      "seeds_start": 3000300,
+      "seeds_end": 3000399
+    },
+    {
+      "bot_a": "random",
+      "bot_b": "value",
+      "games": 100,
+      "wins_a": 0,
+      "wins_b": 100,
+      "draws": 0,
+      "mean_seconds_per_game": 0.13944062282999767,
+      "seeds_start": 3000200,
+      "seeds_end": 3000299
+    },
+    {
+      "bot_a": "random",
+      "bot_b": "vp",
+      "games": 100,
+      "wins_a": 32,
+      "wins_b": 67,
+      "draws": 1,
+      "mean_seconds_per_game": 0.09429778668999461,
+      "seeds_start": 3000100,
+      "seeds_end": 3000199
+    },
+    {
+      "bot_a": "random",
+      "bot_b": "weighted",
+      "games": 100,
+      "wins_a": 37,
+      "wins_b": 63,
+      "draws": 0,
+      "mean_seconds_per_game": 0.018354119319992604,
+      "seeds_start": 3000000,
+      "seeds_end": 3000099
+    },
+    {
+      "bot_a": "value",
+      "bot_b": "alphabeta",
+      "games": 100,
+      "wins_a": 47,
+      "wins_b": 53,
+      "draws": 0,
+      "mean_seconds_per_game": 1.4978878272799556,
+      "seeds_start": 3000900,
+      "seeds_end": 3000999
+    },
+    {
+      "bot_a": "vp",
+      "bot_b": "alphabeta",
+      "games": 100,
+      "wins_a": 0,
+      "wins_b": 100,
+      "draws": 0,
+      "mean_seconds_per_game": 1.097984193050006,
+      "seeds_start": 3000800,
+      "seeds_end": 3000899
+    },
+    {
+      "bot_a": "vp",
+      "bot_b": "value",
+      "games": 100,
+      "wins_a": 0,
+      "wins_b": 100,
+      "draws": 0,
+      "mean_seconds_per_game": 0.16191184292002617,
+      "seeds_start": 3000700,
+      "seeds_end": 3000799
+    },
+    {
+      "bot_a": "weighted",
+      "bot_b": "alphabeta",
+      "games": 100,
+      "wins_a": 0,
+      "wins_b": 100,
+      "draws": 0,
+      "mean_seconds_per_game": 1.1388967728799708,
+      "seeds_start": 3000600,
+      "seeds_end": 3000699
+    },
+    {
+      "bot_a": "weighted",
+      "bot_b": "value",
+      "games": 100,
+      "wins_a": 0,
+      "wins_b": 100,
+      "draws": 0,
+      "mean_seconds_per_game": 0.14436280819002603,
+      "seeds_start": 3000500,
+      "seeds_end": 3000599
+    },
+    {
+      "bot_a": "weighted",
+      "bot_b": "vp",
+      "games": 100,
+      "wins_a": 52,
+      "wins_b": 48,
+      "draws": 0,
+      "mean_seconds_per_game": 0.08091562476007312,
+      "seeds_start": 3000400,
+      "seeds_end": 3000499
+    }
+  ],
+  "table_id": "C-3e6b707c4292"
+}

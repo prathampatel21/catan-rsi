@@ -1,0 +1,34 @@
+{
+  "seed": 5,
+  "match": true,
+  "compared_fields": [
+    "winner",
+    "turns",
+    "actions",
+    "trace_sha256"
+  ],
+  "runs": [
+    {
+      "bot_a": "alphabeta",
+      "bot_b": "value",
+      "seed": 5,
+      "index": 0,
+      "winner": "b",
+      "turns": 56,
+      "actions": 167,
+      "trace_sha256": "b6cd869a30c1a1e4f2c3b5d2919986d6c1fe42af3652d91412f60710a49435b7",
+      "seconds": 1.0865573870005392
+    },
+    {
+      "bot_a": "alphabeta",
+      "bot_b": "value",
+      "seed": 5,
+      "index": 0,
+      "winner": "b",
+      "turns": 56,
+      "actions": 167,
+      "trace_sha256": "b6cd869a30c1a1e4f2c3b5d2919986d6c1fe42af3652d91412f60710a49435b7",
+      "seconds": 1.0802843349993054
+    }
+  ]
+}
