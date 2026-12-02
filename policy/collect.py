@@ -45,7 +45,15 @@ class Recorder(P.Player):
         if len(actions) == 1:
             return actions[0]
         x, mask, _ = P.encode(game, self.color, actions)
-        label = self.teacher.decide(game, actions)
+        if self.actor is self.teacher:
+            label = self.teacher.decide(game, actions)
+        else:
+            rng = game.state.random
+            rng_state = rng.getstate()
+            try:
+                label = self.teacher.decide(game, actions)
+            finally:
+                rng.setstate(rng_state)
         self.rows.append((x, mask, P.action_index(label)))
         return label if self.actor is self.teacher else self.actor.decide(game, actions)
 

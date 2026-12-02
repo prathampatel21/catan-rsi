@@ -22,7 +22,11 @@ The original masked-loss function returned a nonfinite loss for a nonfinite lega
 
 ## DAgger label-query side effect
 
-A ValueFunction teacher query advanced the live game's RNG in a sampled robber state. The BC phase uses the teacher as the actual actor, but a DAgger label query must not alter the champion's random stream. [[claim:C-d41aefdca28e]] A correction and real-state regression are required before DAgger begins; no DAgger data has been generated.
+A ValueFunction teacher query advanced the live game's RNG in a sampled robber state. The BC phase uses the teacher as the actual actor, but a DAgger label query must not alter the champion's random stream. The recorder now restores the game RNG after a label-only query; a fresh real-state regression preserved the teacher label and actor choice as well as the RNG state. [[claim:C-d41aefdca28e]] No DAgger data has yet been generated.
+
+## Checkpoint loading randomness
+
+Constructing the network while loading a checkpoint originally advanced PyTorch's RNG even though the random initial weights were immediately replaced. The loader now constructs parameters on the meta device and assigns the checkpoint tensors directly. A targeted regression preserved the RNG state and reproduced the original model's outputs. [[claim:C-94b49883d95d]]
 
 ## One-on-one sealed plan
 

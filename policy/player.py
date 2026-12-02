@@ -96,8 +96,11 @@ def load_policy_checkpoint(path):
         raise ValueError("not a catan-policy-v1 checkpoint")
     if ckpt["feature_schema_sha256"] != FEATURE_SCHEMA_SHA256 or ckpt["action_schema_sha256"] != ACTION_SCHEMA_SHA256:
         raise ValueError("checkpoint schema does not match installed catanatron")
-    net = PolicyNet(ckpt["hidden"], ckpt["layers"])
-    net.load_state_dict(ckpt["state_dict"])
+    # Meta initialization avoids consuming the global PyTorch RNG merely to
+    # overwrite randomly initialized parameters with checkpoint weights.
+    with torch.device("meta"):
+        net = PolicyNet(ckpt["hidden"], ckpt["layers"])
+    net.load_state_dict(ckpt["state_dict"], assign=True)
     net.eval()
     return net
 

@@ -16,3 +16,11 @@ logged as rejected.
 | LLM base candidate | none | Qwen/Qwen3-4B-Instruct-2507, tokenizer tested; model weights not downloaded | Halted before training: decimal indices cannot all be represented by distinct single next-token logits in the tested state | `inference_calibration.md` |
 
 No teacher-data generation, SFT, DAgger, rollout retraining, dev gate, final champion, adapter checkpoint or sealed final evaluation occurred in this LLM run. The earlier hand-written `v0` row belongs to the separate existing experiment and is not an LLM baseline.
+
+## Separate sequential 1v1 neural-policy run
+
+| Generation | Parent | Data or checkpoint | Status | Evidence |
+| --- | --- | --- | --- | --- |
+| BC collection | none | 8,000 corrected 1v1 teacher games; 432,305 training and 22,283 validation decisions | Validated; no model checkpoint yet | [[claim:C-089676d3d422]] |
+
+The validation split is by game seed. The earlier unredacted collection is quarantined and excluded from training. The existing hand-written and LLM rows above are separate experiments.
