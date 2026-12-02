@@ -80,3 +80,12 @@
 {"event":"reserve","batch_id":"070c6177cd254506950aa6f785560a28","sealed":false,"phase":"dagger-rng","purpose":"real-state DAgger teacher-query regression","seeds":[6040001]}
 {"event":"commit","batch_id":"ce388b202f584b20a22bbbe1b052313b"}
 {"event":"commit","batch_id":"070c6177cd254506950aa6f785560a28"}
+{"event":"reserve","batch_id":"e886a4ca8fd64c949e8fc2da086fff82","sealed":false,"phase":"training-smoke","purpose":"GPU corrected BC pilot training","seeds":[6100000]}
+{"event":"commit","batch_id":"e886a4ca8fd64c949e8fc2da086fff82"}
+{"event":"reserve","batch_id":"d9beb38da78e4af58f220fc59df2191f","sealed":false,"phase":"policy-dev","purpose":"evaluation:v1-smoke","seeds":[6200000,6200001]}
+{"event":"commit","batch_id":"d9beb38da78e4af58f220fc59df2191f"}
+{"event":"reserve","batch_id":"3626abcee0c6468b991b5c955a26824e","sealed":false,"phase":"training-v1","purpose":"GPU full corrected BC policy training","seeds":[6100001]}
+{"event":"reserve","batch_id":"a03aa223fac84fc3974be08d7e3719b5","sealed":false,"phase":"training-smoke","purpose":"parallel loader GPU pilot training","seeds":[6100002]}
+{"event":"commit","batch_id":"a03aa223fac84fc3974be08d7e3719b5"}
+{"event":"reserve","batch_id":"76c8f39d7651476ca4d68f893c8cae60","sealed":false,"phase":"policy-dev","purpose":"evaluation:parallel-smoke","seeds":[6200002,6200003]}
+{"event":"commit","batch_id":"76c8f39d7651476ca4d68f893c8cae60"}

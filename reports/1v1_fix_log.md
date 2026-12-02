@@ -20,6 +20,10 @@ The original policy called Catanatron's feature-order helper on import, which cr
 
 The original masked-loss function returned a nonfinite loss for a nonfinite legal logit. [[claim:C-64c7e97ca3d4]] It now rejects invalid masks, illegal targets and nonfinite legal logits or loss; the training loop also checks gradients, parameters and optimizer state, and preserves an atomic last-valid checkpoint. Deterministic unit checks passed for the loss and optimizer-state guards. [[claim:C-9ca26f2682a3]] Per-epoch training and held-out teacher-agreement metrics, their loss gap, learning rate, epoch time and throughput are streamed to a runtime table, and checkpoints are size-checked against the 50 MB limit. A full GPU training smoke test is still required.
 
+## Training input loading
+
+The full training run spent several minutes reading shards serially on the L4 host before reaching its first epoch. A small order-balanced read probe favored six-thread loading, and the ordered parallel loader reproduced the serial tensors and split counts on the real ten-game pilot. [[claim:C-466f3b47ff20]] [[claim:C-1bac3261955d]] The serial run was interrupted before training; its reserved torch seed remains burned. A new seed is used for the restarted run.
+
 ## DAgger label-query side effect
 
 A ValueFunction teacher query advanced the live game's RNG in a sampled robber state. The BC phase uses the teacher as the actual actor, but a DAgger label query must not alter the champion's random stream. The recorder now restores the game RNG after a label-only query; a fresh real-state regression preserved the teacher label and actor choice as well as the RNG state. [[claim:C-d41aefdca28e]] No DAgger data has yet been generated.

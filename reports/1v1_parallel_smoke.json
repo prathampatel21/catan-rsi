@@ -1,0 +1,19 @@
+{
+  "run_id": "parallel-smoke",
+  "seed_batch_id": "76c8f39d7651476ca4d68f893c8cae60",
+  "arms": [
+    {
+      "matchup": "candidate",
+      "players": 2,
+      "games": 2,
+      "wins": 0,
+      "draws": 1,
+      "elapsed_seconds": 1.3380151270000624,
+      "wilson_95": [
+        0.0,
+        0.6576197724933469
+      ]
+    }
+  ],
+  "comparison": null
+}

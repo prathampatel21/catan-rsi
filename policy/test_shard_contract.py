@@ -49,6 +49,10 @@ class ShardContractTests(unittest.TestCase):
             validate_collection([train, same], **SCHEMA)
         with self.assertRaises(ValueError):
             validate_collection([train], **SCHEMA)
+        with self.assertRaises(ValueError):
+            validate_collection([train, same], io_workers=2, **SCHEMA)
+        with self.assertRaises(ValueError):
+            validate_collection([train], io_workers=2, **SCHEMA)
 
     def test_illegal_labels_forced_actions_and_bad_shapes_fail(self):
         variants = []

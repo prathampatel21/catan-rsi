@@ -4,7 +4,9 @@ A shard is an NPZ with fields features, legal_mask, action, seed, teacher,
 split, feature_schema_sha256 and action_schema_sha256. This module does not
 collect data, reserve seeds, train a model or decide how splits are assigned.
 """
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 import numpy as np
@@ -78,9 +80,24 @@ def validate_shard(path, *, feature_dim, action_dim, feature_schema_sha256, acti
         return ShardSummary(str(path), int(seed.item()), n, teacher, split)
 
 
-def validate_collection(paths, **schema):
+def validate_collection(paths, *, io_workers=1, progress=False, **schema):
     """Require unique game seeds and nonempty disjoint train/validation sets."""
-    summaries = [validate_shard(path, **schema) for path in paths]
+    if io_workers < 1:
+        raise ValueError("io_workers must be positive")
+    validate = partial(validate_shard, **schema)
+    if io_workers == 1:
+        iterator = map(validate, paths)
+        if progress:
+            from tqdm import tqdm
+            iterator = tqdm(iterator, total=len(paths), desc="Validate shards", unit="shard")
+        summaries = list(iterator)
+    else:
+        with ThreadPoolExecutor(max_workers=io_workers) as pool:
+            iterator = pool.map(validate, paths)
+            if progress:
+                from tqdm import tqdm
+                iterator = tqdm(iterator, total=len(paths), desc="Validate shards", unit="shard")
+            summaries = list(iterator)
     seeds = [item.seed for item in summaries]
     if not summaries or len(seeds) != len(set(seeds)):
         raise ValueError("collection is empty or reuses a game seed")

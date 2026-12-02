@@ -8,6 +8,7 @@ Reserve --torch-seed in the shared ledger before running.
 """
 import argparse
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import time
@@ -27,15 +28,19 @@ from policy import player as P  # noqa: E402
 from policy.shard_contract import validate_collection  # noqa: E402
 
 
-def load(dirs):
+def load(dirs, io_workers=6):
     paths = sorted(p for d in dirs for p in Path(d).glob("game_*.npz"))
     info = validate_collection(paths, feature_dim=P.FEATURE_DIM, action_dim=P.ACTION_DIM,
                                feature_schema_sha256=P.FEATURE_SCHEMA_SHA256,
-                               action_schema_sha256=P.ACTION_SCHEMA_SHA256)
+                               action_schema_sha256=P.ACTION_SCHEMA_SHA256,
+                               io_workers=io_workers, progress=True)
+    def read_shard(path):
+        with np.load(path, allow_pickle=False) as shard:
+            return shard["split"].item(), (shard["features"], shard["legal_mask"], shard["action"])
     parts = {"train": [], "validation": []}
-    for p in paths:
-        with np.load(p, allow_pickle=False) as s:
-            parts[s["split"].item()].append((s["features"], s["legal_mask"], s["action"]))
+    with ThreadPoolExecutor(max_workers=io_workers) as pool:
+        for split, arrays in tqdm(pool.map(read_shard, paths), total=len(paths), desc="Load shards", unit="shard"):
+            parts[split].append(arrays)
     out = {k: tuple(torch.from_numpy(np.concatenate(c)) for c in zip(*v)) for k, v in parts.items()}
     return out, info
 
