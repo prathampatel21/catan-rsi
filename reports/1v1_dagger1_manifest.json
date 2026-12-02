@@ -1,0 +1,28 @@
+{
+  "action_dim": 332,
+  "action_schema_sha256": "540bf89ecdc63cf36f0d7c76715f97a3c6848b0df0fb1c56f272017ec3d08278",
+  "actor_checkpoint": "checkpoints/v1.pt",
+  "bank_redacted": true,
+  "complete": true,
+  "completed_shards": 3000,
+  "data_committed": false,
+  "decisions_by_teacher": {
+    "alphabeta": 38575,
+    "value": 148985
+  },
+  "elapsed_seconds": 1539.4,
+  "feature_dim": 614,
+  "feature_schema_sha256": "d4ffd0f78da87b4caa4a5d691b4f0a1ebc04d6efa48c28f631ad7176503f19f1",
+  "games_by_teacher": {
+    "alphabeta": 600,
+    "value": 2400
+  },
+  "phase": "dagger1",
+  "requested_games": 3000,
+  "reserved_seed_end": 6302999,
+  "seed_batch_id": "5f6854141eeb4344bdc880a060378d54",
+  "seed_start": 6300000,
+  "train_decisions": 178169,
+  "validation_decisions": 9391,
+  "validation_fraction": 0.05006931115376413
+}

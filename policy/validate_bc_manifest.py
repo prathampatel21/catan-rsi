@@ -5,6 +5,7 @@ collector outputs; it does not generate games or alter training data.
 """
 import argparse
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import json
 import os
 import re
@@ -12,6 +13,7 @@ from pathlib import Path
 
 import numpy as np
 import qualia
+from tqdm import tqdm
 from llm.eval_stats import SeedLedger
 from policy import player as P
 from policy.shard_contract import validate_collection
@@ -45,19 +47,21 @@ def main():
         raise ValueError("manifest seeds do not match an unused ledger reservation")
     stats = validate_collection(args.files, feature_dim=P.FEATURE_DIM, action_dim=P.ACTION_DIM,
                                 feature_schema_sha256=P.FEATURE_SCHEMA_SHA256,
-                                action_schema_sha256=P.ACTION_SCHEMA_SHA256)
-    games_by_teacher, decisions_by_teacher, seeds = {}, {}, set()
-    for path in args.files:
+                                action_schema_sha256=P.ACTION_SCHEMA_SHA256, io_workers=6, progress=True)
+    def read_metadata(path):
         with np.load(path, allow_pickle=False) as shard:
-            seed = int(shard["seed"].item())
-            teacher = shard["teacher"].item()
-            if seed in seeds or not args.seed_start <= seed < args.seed_start + args.requested_games:
-                raise ValueError("shard seed is duplicated or outside the reserved range")
             if not np.all(shard["features"][:, list(P.BANK_FEATURE_INDICES)] == 0):
                 raise ValueError("unredacted bank features in shard")
+            return int(shard["seed"].item()), shard["teacher"].item(), len(shard["action"])
+    games_by_teacher, decisions_by_teacher, seeds = {}, {}, set()
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        for seed, teacher, decisions in tqdm(pool.map(read_metadata, args.files), total=len(args.files),
+                                              desc="Check redaction", unit="shard"):
+            if seed in seeds or not args.seed_start <= seed < args.seed_start + args.requested_games:
+                raise ValueError("shard seed is duplicated or outside the reserved range")
             seeds.add(seed)
             games_by_teacher[teacher] = games_by_teacher.get(teacher, 0) + 1
-            decisions_by_teacher[teacher] = decisions_by_teacher.get(teacher, 0) + len(shard["action"])
+            decisions_by_teacher[teacher] = decisions_by_teacher.get(teacher, 0) + decisions
     total_decisions = stats["train_decisions"] + stats["validation_decisions"]
     if len(seeds) != stats["games"] or sum(decisions_by_teacher.values()) != total_decisions:
         raise ValueError("shard count or decision totals do not reconcile")
