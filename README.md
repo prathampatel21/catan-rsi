@@ -1,5 +1,14 @@
 # catan-rsi: a self-improving Settlers of Catan player
 
+Quickstart:
+
+```bash
+pip install catanatron==3.2.1
+python3 harness/run_batch.py --games 400 --seed-start 100000 --opponent weighted --out reports/baseline.json
+```
+
+This reproduces the v0 baseline below (about 10 seconds on CPU; expect +/- 1-2 points of run-to-run noise, see Results).
+
 An AI system that proposes modifications to its own strategy code, tests them
 in seeded games against fixed baseline bots, and keeps only changes that
 verifiably raise its win rate. The outer researcher (Qualia, or a human)
@@ -37,3 +46,8 @@ proposes changes; the harness is the incorruptible referee.
 - vs vp x3, 200 games: 32.5% (avg 6.68 VP)
 - vs random x3, 400 games: 61.5% (avg 8.36 VP)
 - Full JSON in reports/baseline_*.json. Random seat win rate is 25%.
+
+## Results so far
+- Reproducibility caveat: rerunning v0 on the same 400 seeds gave 133, 131 and 135 wins (32.75% to 33.75%). The harness is not fully deterministic, so same-seed numbers vary by a couple of points.
+- Gen v1 (one change: BUILD_SETTLEMENT 80 -> 110): first dev run 38.5% (154/400) vs 32.75% (131/400) for the first v0 rerun, which passed the gate. A rerun of v1 on the same seeds gave 34.75%, and on seeds 200000+ v1 got 35.5% vs 34.0% for v0. Averaged, the gain is about 3 points, below the 4-point gate, so v1 is REJECTED and v0 stays champion. Details in reports/genealogy.md and reports/gen1_results.json.
+- This is one round of hand-picked search, not a learning curve. No RL or model training has run, and the sealed final evaluation is designed but not run.
