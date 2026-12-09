@@ -34,9 +34,9 @@ proposes changes; the harness is the incorruptible referee.
 - "Best Catan player ever" here means: measurably stronger than the strongest
   freely available open-source bots we can run, under stated seeds and game
   counts. Not a claim about humans or an official world championship.
-- Gains are evolutionary search over strategy code, verified by game results.
-  No gradient training happens; the curve is "win rate across self-modified
-  generations", not a learning curve.
+- On this four-player line, gains are evolutionary search over strategy code,
+  verified by game results; no gradient training happens here. See below for
+  the separate 1v1 neural-policy branch.
 - Catan has dice variance: that is why batches are 400 games and the final
   evaluation uses seeds that are generated only at final-freeze time and are
   never published here.
@@ -50,4 +50,27 @@ proposes changes; the harness is the incorruptible referee.
 ## Results so far
 - Reproducibility caveat: rerunning v0 on the same 400 seeds gave 133, 131 and 135 wins (32.75% to 33.75%). The harness is not fully deterministic, so same-seed numbers vary by a couple of points.
 - Gen v1 (one change: BUILD_SETTLEMENT 80 -> 110): first dev run 38.5% (154/400) vs 32.75% (131/400) for the first v0 rerun, which passed the gate. A rerun of v1 on the same seeds gave 34.75%, and on seeds 200000+ v1 got 35.5% vs 34.0% for v0. Averaged, the gain is about 3 points, below the 4-point gate, so v1 is REJECTED and v0 stays champion. Details in reports/genealogy.md and reports/gen1_results.json.
-- This is one round of hand-picked search, not a learning curve. No RL or model training has run, and the sealed final evaluation is designed but not run.
+- This is one round of hand-picked search on the four-player game, not a learning curve. No model training has happened on this line, and its sealed final evaluation is designed but not run. For the 1v1 neural-policy work, see the llm-run branch section below.
+
+## The llm-run branch: 1v1 neural policies
+
+The `llm-run` branch is a separate experiment line in this repo: a trained
+neural policy for two-player Catan, plus an LLM-player feasibility study.
+
+- Behavior cloning on 8,000 teacher games (432,305 training decisions) from
+  the ValueFunction and AlphaBeta bots. Five input features were zeroed after
+  they were found to leak the opponent's hidden hand; the unredacted data was
+  quarantined and excluded.
+- The selected checkpoint wins 200/200 vs Random, 35.5% vs ValueFunction and
+  36.5% vs AlphaBeta in fresh-seed 1v1 dev games (400 per opponent, Wilson
+  95% CIs in the branch reports). For reference, in 1v1 calibration those two
+  bots each beat the stock random, weighted and VP bots 100-0.
+- First DAgger round rejected by a 2,000-game-per-arm gate: candidate 33.8%
+  vs champion 35.5%, one-sided p = 0.871. A second DAgger candidate is
+  trained; its gate has not been run.
+- The LLM-player line was halted before any training: the required
+  single-forward scoring protocol cannot represent most numbered legal
+  actions with the tested Qwen3 tokenizers (44 of 54 indices in a real
+  opening state). See `llm/inference_calibration.md` on the branch.
+- Same discipline as main: development gates on fresh seeds, results logged,
+  sealed final not run.
